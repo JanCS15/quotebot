@@ -1,0 +1,31 @@
+  GNU nano 6.2                                                                                    zitatebot.service
+[Unit]
+Description=Python Telegram Zitatebot
+
+[Service]
+Type=simple
+WorkingDirectory=/home/j4nc5/zitatebot/telegrambot-zitate
+ExecStart=/home/j4nc5/zitatebot/telegrambot-zitate/venv/bin/python /home/j4nc5/zitatebot/telegrambot-zitate/bot.py --serve-in-foreground
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

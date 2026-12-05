@@ -122,7 +122,7 @@ class Quotes:
         if len(recentZitate) > 0:
             r = randint(0, len(recentZitate) - 1)
             qType = recentZitate[r][5]
-            qId = recentZitate[r][6]
+            qId = recentZitate[r][7]
             if qType == "text":
                 year = str(recentZitate[r][0])
                 kontext = recentZitate[r][1]

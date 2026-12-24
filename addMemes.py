@@ -43,8 +43,8 @@ class AddMeme:
                 await photo.download_to_drive(path)
                 AddMeme.addMemeToDb(path=path, chat_id=update.effective_chat.id)
                 await update.message.reply_text("Meme gespeichert, Vielen Dank")
-            if update.message.animation:
-                animation = await update.message.animation[-1].get_file()
+            elif update.message.animation:
+                animation = await update.message.animation.get_file()
                 path = f"./media/memes/meme_{animation.file_id}.gif"
                 await animation.download_to_drive(path)
                 AddMeme.addMemeToDb(path=path, chat_id=update.effective_chat.id)
@@ -61,6 +61,9 @@ class AddMeme:
                 else:
                     await update.message.reply_text("Dateityp nicht unterstützt")
                     return MEME
+            else:
+                await update.message.reply_text("Bitte sende ein Bild, GIF oder eine Datei.")
+                return MEME
 
             await context.bot.send_message(
                 chat_id=os.environ.get('ADMIN_CHAT_ID'),

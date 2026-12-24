@@ -41,10 +41,9 @@ async def randommeme(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     meme = AddMeme.getRandomMeme()
     meme = Path(meme)
     if meme.suffix == ".jpg" or meme.suffix == ".png":
-        await context.bot.send_photo(chat_id=env.get('GROUP_CHAT'),photo=meme)
+        await update.message.reply_photo(meme)
     elif meme.suffix == ".gif":
-        await context.bot.send_animation(chat_id=env.get('GROUP_CHAT'),animation=meme)
-
+        await update.message.reply_animation(meme)
 async def randomMemeWednesday(context: ContextTypes.DEFAULT_TYPE) -> None:
     meme = AddMeme.getRandomMemeWednesday()
     meme = Path(meme)

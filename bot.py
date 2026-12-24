@@ -37,6 +37,13 @@ async def randomzitat(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     zitat = Quotes.getRandomQuote(user_input)
     
     await update.message.reply_text(zitat)
+async def randommeme(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    meme = AddMeme.getRandomMeme()
+    meme = Path(meme)
+    if meme.suffix == ".jpg" or meme.suffix == ".png":
+        await context.bot.send_photo(chat_id=env.get('GROUP_CHAT'),photo=meme)
+    elif meme.suffix == ".gif":
+        await context.bot.send_animation(chat_id=env.get('GROUP_CHAT'),animation=meme)
 
 async def randomMemeWednesday(context: ContextTypes.DEFAULT_TYPE) -> None:
     meme = AddMeme.getRandomMemeWednesday()
@@ -79,7 +86,7 @@ async def fridaysMessage(context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "*Willkommen zum ZitateBot der LAN Party* \n\nCommands: \n\n /randomzitat \n /zitate vorname nachname \n /addmeme \n /addzitat \n\nRandom:\n /lovis \n /credits\n\n _version 2\\.0\\.0_", parse_mode=parse_mode)
+        "*Willkommen zum ZitateBot der LAN Party* \n\nCommands: \n\n /randomzitat \n /randommeme \n /zitate vorname nachname \n /addmeme \n /addzitat \n\nRandom:\n /lovis \n /credits\n\n _version 2\\.0\\.0_", parse_mode=parse_mode)
 
 async def credits(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text("Programmiert by Jan \n\nTechnische Hilfe: Fabian und Henning \n\nIdee Zitat des Tages: Claudio", parse_mode=parse_mode)
@@ -101,6 +108,7 @@ def main():
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("randomzitat", randomzitat, filters=chat_filter))
+    app.add_handler(CommandHandler("randommeme", randommeme, filters=chat_filter))
     app.add_handler(CommandHandler("lovis", lovis, filters=chat_filter))
     app.add_handler(CommandHandler("zitate", zitate, filters=chat_filter))
     app.add_handler(CommandHandler("help", help, filters=chat_filter))

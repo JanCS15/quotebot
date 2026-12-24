@@ -103,3 +103,10 @@ class AddMeme:
         dbCommit()
 
         return meme[0]
+
+    @staticmethod
+    def getRandomMeme():
+        dbQuery("SELECT file_path FROM memes WHERE active=True ORDER BY RANDOM() LIMIT 1")
+        meme = dbFetchOne()
+
+        return meme[0]
